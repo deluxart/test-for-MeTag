@@ -29,7 +29,11 @@ export const PatientDashboard = () => {
         ]);
         setStats(statsResponse.stats);
         const appointments = appointmentsResponse.appointments || [];
-        setRecentAppointments(appointments.slice(0, 3));
+        // Bug fix: filter appointments by current user before slicing
+        const userAppointments = appointments.filter(
+          (apt) => apt.patient?._id === user?._id || apt.patient === user?._id
+        );
+        setRecentAppointments(userAppointments.slice(0, 3));
         const analyses = analysesResponse.analyses || [];
         setRecentAnalyses(analyses.slice(0, 3));
         setTrends(trendsResponse.trends || []);
